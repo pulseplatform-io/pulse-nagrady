@@ -331,12 +331,12 @@ const say=(t)=>{st.textContent=t};
 function load(src){return new Promise((res,rej)=>{const i=new Image();
   i.crossOrigin="anonymous"; i.onload=()=>res(i); i.onerror=rej; i.src=src;});}
 
-const teamImgs={};
+const teamImgs={}, TEAMS_V="2026-12-04"; /* менять при замене логотипа: /assets кэшируется на год */
 async function teamLogo(id){
   const t=TEAMS.find(x=>x.id===id);
   if(!t||t.solo) return null;
   if(!(id in teamImgs)){
-    try{ teamImgs[id]=await load(`assets/teams/${id}.png`); }
+    try{ teamImgs[id]=await load(`assets/teams/${id}.png?v=${TEAMS_V}`); }
     catch(e){ teamImgs[id]=null; say("логотип команды не загрузился — подпись без него"); }
   }
   return teamImgs[id];}
@@ -622,7 +622,7 @@ const tmBox=document.getElementById("teams");
 TEAMS.forEach(t=>{const b=document.createElement("button");
   b.className="tm"; b.type="button"; b.dataset.t=t.id;
   b.setAttribute("aria-pressed", t.id===S.team?"true":"false");
-  const im=document.createElement("img"); im.src=`assets/teams/${t.id}.png`; im.alt="";
+  const im=document.createElement("img"); im.src=`assets/teams/${t.id}.png?v=${TEAMS_V}`; im.alt="";
   const sp=document.createElement("span"); sp.textContent=t.name;
   b.append(im,sp);
   b.onclick=()=>{S.team=t.id;
